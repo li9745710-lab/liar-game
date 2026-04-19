@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>表情說謊者</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f5f5f5;
+    }
+
+    .card {
+      display: inline-block;
+      padding: 20px;
+      margin: 10px;
+      border-radius: 10px;
+      background: white;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      font-size: 18px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>😏 表情說謊者</h1>
+  <p>點擊卡片查看你的身份（不要讓別人看到）</p>
+
+  <div id="cards"></div>
+
+  <button onclick="startGame()">重新開始</button>
+
+  <div id="result"></div>
+
+  <script>
+    let totalPlayers = 5; // 可以改人數
+    let liarIndex;
+    let revealed = [];
+
+    function startGame() {
+      document.getElementById("result").innerText = "";
+      const cardsDiv = document.getElementById("cards");
+      cardsDiv.innerHTML = "";
+
+      liarIndex = Math.floor(Math.random() * totalPlayers);
+      revealed = new Array(totalPlayers).fill(false);
+
+      for (let i = 0; i < totalPlayers; i++) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerText = "玩家 " + (i + 1);
+
+        card.onclick = function () {
+          if (revealed[i]) return;
+
+          if (i === liarIndex) {
+            alert("😈 你是說謊者！請裝正常！");
+          } else {
+            alert("🙂 你是正常人");
+          }
+
+          revealed[i] = true;
+
+          if (revealed.every(v => v)) {
+            document.getElementById("result").innerText =
+              "說謊者是 玩家 " + (liarIndex + 1);
+          }
+        };
+
+        cardsDiv.appendChild(card);
+      }
+    }
+
+    startGame();
+  </script>
+
+</body>
+</html>
